@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>GI Symptom & Nutrition Guide · Oncology Support</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#f0f4f8;color:#1a2e44;max-width:768px;margin:0 auto;min-height:100vh}
+.header{background:linear-gradient(135deg,#0f4c75 0%,#1b6ca8 50%,#1565c0 100%);padding:16px 16px 0;color:white}
+.header-label{font-size:11px;letter-spacing:2px;opacity:.8;text-transform:uppercase;font-family:sans-serif;margin-bottom:4px}
+.header h1{font-size:20px;font-weight:700;line-height:1.2;margin-bottom:3px}
+.header p{font-size:12px;opacity:.85;font-family:sans-serif;margin-bottom:12px;line-height:1.4}
+.controls-row{display:flex;gap:6px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+.mode-btn{padding:6px 14px;border-radius:20px;border:none;cursor:pointer;font-family:sans-serif;font-size:12px;font-weight:600;transition:all .2s;background:rgba(255,255,255,.2);color:white}
+.mode-btn.active{background:white;color:#0f4c75}
+.lang-wrap{margin-left:auto;display:flex;align-items:center;gap:6px}
+.lang-label{font-size:11px;font-family:sans-serif;color:rgba(255,255,255,.8)}
+.lang-select{background:rgba(255,255,255,.2);color:white;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:5px 8px;font-family:sans-serif;font-size:12px;cursor:pointer;outline:none}
+.lang-select option{background:#0f4c75;color:white}
+.tabs{display:flex;gap:2px}
+.tab-btn{flex:1;padding:10px 2px;border:none;cursor:pointer;background:transparent;color:rgba(255,255,255,.8);font-size:10px;font-family:sans-serif;font-weight:600;border-radius:8px 8px 0 0;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab-btn.active{background:white;color:#0f4c75}
+.tab-icon{font-size:15px}
+.content{padding:16px;padding-bottom:32px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.intro-text{font-size:13px;color:#4a6080;margin-bottom:16px;font-family:sans-serif;line-height:1.5}
+.card{background:white;border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);border:2px solid transparent;cursor:pointer}
+.card.open{border-color:#1b6ca8}
+.card.med-card.open{border-color:#dc2626}
+.card-header{padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.card-header-left{display:flex;align-items:center;gap:12px}
+.card-icon{font-size:24px}
+.card-title{font-weight:700;font-size:15px;margin-bottom:2px}
+.card-subtitle{font-size:11px;font-family:sans-serif;color:#64748b}
+.badge-warn{background:#fef2f2;color:#dc2626;font-size:11px;font-family:sans-serif;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap;margin-left:8px;flex-shrink:0}
+.card-body{border-top:1px solid #f1f5f9;padding:14px 16px;display:none}
+.card.open .card-body{display:block}
+.card-desc{font-size:13px;line-height:1.6;font-family:sans-serif;color:#374151;margin-bottom:14px}
+.food-section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#0f4c75;font-family:sans-serif;margin-bottom:8px}
+.food-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.food-tag{background:#eff6ff;color:#1e40af;padding:4px 10px;border-radius:20px;font-size:12px;font-family:sans-serif}
+.supplement-box{border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.supplement-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-family:sans-serif;margin-bottom:4px}
+.supplement-text{font-size:13px;font-family:sans-serif;color:#374151;line-height:1.5}
+.lab-table{background:white;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.lab-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #f1f5f9}
+.lab-row:last-child{border-bottom:none}
+.lab-name{font-weight:700;font-size:13px;margin-bottom:2px}
+.lab-reason{font-size:11px;font-family:sans-serif;color:#64748b}
+.lab-critical{font-size:11px;font-family:sans-serif;color:#dc2626;margin-top:2px}
+.lab-normal-box{background:#f0f9ff;border-radius:8px;padding:6px 10px;text-align:right;min-width:100px;flex-shrink:0;margin-left:10px}
+.lab-normal-label{font-size:10px;color:#64748b;font-family:sans-serif}
+.lab-normal-value{font-size:11px;font-weight:700;color:#0f4c75;font-family:sans-serif}
+.warning-section{border-radius:12px;margin-bottom:12px;overflow:hidden;border-width:2px;border-style:solid}
+.warning-header{padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.warning-level{color:white;font-weight:700;font-size:14px;font-family:sans-serif}
+.warning-action{color:white;font-size:11px;font-family:sans-serif;opacity:.9;text-align:right}
+.warning-body{padding:12px 16px}
+.warning-item{display:flex;gap:10px;padding:7px 0;font-size:13px;font-family:sans-serif;line-height:1.4;color:#1a2e44}
+.warning-dot{font-size:16px;flex-shrink:0}
+.med-used-for{padding:10px 16px;background:#f8fafc}
+.med-used-label{font-size:12px;font-family:sans-serif;color:#475569;line-height:1.5}
+.contraindications-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#dc2626;font-family:sans-serif;margin-bottom:10px}
+.contra-item{background:#fef2f2;border-radius:10px;padding:12px;margin-bottom:8px;border-left:4px solid #dc2626}
+.contra-condition{font-weight:700;font-size:13px;color:#991b1b;margin-bottom:6px}
+.contra-reason{font-size:12px;font-family:sans-serif;color:#374151;line-height:1.5}
+.contra-patient-tip{background:white;border-radius:6px;padding:8px 10px;font-size:12px;font-family:sans-serif;color:#0f4c75;line-height:1.5;margin-top:8px}
+.clinical-notes-box{margin:0 16px 12px;background:#f0fdf4;border-radius:10px;padding:12px;border:1px solid #86efac}
+.clinical-notes-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#166534;font-family:sans-serif;margin-bottom:6px}
+.clinical-notes-text{font-size:12px;font-family:sans-serif;color:#374151;line-height:1.6}
+.safe-to-box{margin:0 16px 14px;background:#eff6ff;border-radius:10px;padding:10px 12px;border:1px solid #bfdbfe;font-size:12px;font-family:sans-serif;color:#1e40af;line-height:1.5}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tip-card{background:white;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.tip-icon{font-size:24px;margin-bottom:8px}
+.tip-title{font-weight:700;font-size:13px;margin-bottom:4px}
+.tip-text{font-size:12px;font-family:sans-serif;color:#64748b;line-height:1.5}
+.tracker-card{background:white;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:10px}
+.tracker-title{font-weight:700;font-size:14px;margin-bottom:12px}
+.tracker-field{margin-bottom:10px}
+.tracker-label{font-size:12px;font-family:sans-serif;color:#475569;font-weight:600;display:block;margin-bottom:4px}
+.tracker-input{width:100%;padding:8px 12px;border-radius:8px;border:1px solid #e2e8f0;font-size:13px;font-family:sans-serif;background:#f8fafc;outline:none;color:#1a2e44}
+.tracker-note{font-size:11px;font-family:sans-serif;color:#94a3b8;margin-top:8px}
+.info-box{border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:12px;font-family:sans-serif;line-height:1.6}
+.info-box.blue{background:#eff6ff;border:1px solid #bfdbfe;color:#374151}
+.info-box.green{background:#f0fdf4;border:1px solid #86efac;color:#374151}
+.info-box.yellow{background:#fef9c3;border:1px solid #fde68a;color:#92400e}
+.info-box.red{background:#fef2f2;border:2px solid #fca5a5;color:#374151}
+.info-box-title{font-weight:700;font-size:13px;margin-bottom:4px}
+.info-box.red .info-box-title{color:#dc2626}
+.info-box.green .info-box-title{color:#166534;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.info-box.blue .info-box-title{color:#1e40af;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.dark-box{background:#1a2e44;border-radius:12px;padding:14px 16px;margin-top:4px}
+.dark-box-title{color:white;font-weight:700;font-size:14px;font-family:sans-serif;margin-bottom:8px}
+.dark-box-text{font-size:13px;font-family:sans-serif;color:#94a3b8;line-height:1.8}
+.checklist{background:#f0fdf4;border-radius:12px;padding:14px;border:1px solid #86efac}
+.checklist-title{font-size:12px;font-weight:700;color:#166534;font-family:sans-serif;margin-bottom:8px}
+.checklist-item{display:flex;gap:8px;padding:5px 0;font-size:12px;font-family:sans-serif;color:#374151}
+.footer-credits{background:#0f4c75;padding:16px 20px;text-align:center}
+.credits-by{font-size:12px;font-family:sans-serif;color:rgba(255,255,255,.9);margin-bottom:6px;font-weight:600}
+.credits-names{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.credits-pygmy{font-size:16px;font-family:sans-serif;font-weight:700;color:white}
+.credits-x{color:rgba(255,255,255,.4);font-size:16px}
+.credits-claude{font-size:16px;font-family:sans-serif;font-weight:700;color:#93c5fd}
+.footer-disclaimer{font-size:11px;font-family:sans-serif;color:rgba(255,255,255,.45);line-height:1.5}
+.clinician-section{display:none}
+body.clinician-mode .clinician-section{display:block}
+body.clinician-mode .patient-section{display:none}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label" id="h-label">Oncology Support Tool</div>
+  <h1 id="h-title">GI Symptom &amp; Nutrition Guide</h1>
+  <p id="h-sub">Chemotherapy &amp; Immunotherapy · Gastrointestinal Support</p>
+  <div class="controls-row">
+    <button class="mode-btn active" id="btn-patient" onclick="setMode('patient')">👤 <span id="lbl-patient">Patient</span></button>
+    <button class="mode-btn" id="btn-clinician" onclick="setMode('clinician')">🩺 <span id="lbl-clinician">Clinician</span></button>
+    <div class="lang-wrap">
+      <span class="lang-label">🌐</span>
+      <select class="lang-select" onchange="setLang(this.value)" id="lang-sel">
+        <option value="en">English</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="content">
+  <div id="tab-nutrients" class="tab-panel active"></div>
+  <div id="tab-labs" class="tab-panel"></div>
+  <div id="tab-warnings" class="tab-panel"></div>
+  <div id="tab-meds" class="tab-panel"></div>
+  <div id="tab-tips" class="tab-panel"></div>
+</div>
+
+<div class="footer-credits">
+  <div class="credits-by" id="footer-collab">Created in collaboration between</div>
+  <div class="credits-names">
+    <span class="credits-pygmy">🦣 Pygmy Mammoth</span>
+    <span class="credits-x">×</span>
+    <span class="credits-claude">Claude.ai</span>
+  </div>
+  <div class="footer-disclaimer" id="footer-disc">This tool is for informational and supportive use only.<br>Always follow your oncology team's specific instructions.<br>Not a substitute for professional medical advice.</div>
+</div>
+
+<script>
+let lang = 'en', mode = 'patient', activeTab = 0;
+
+const T = {
+en:{
+  headerLabel:'Oncology Support Tool',
+  headerTitle:'GI Symptom & Nutrition Guide',
+  headerSub:'Chemotherapy & Immunotherapy · Gastrointestinal Support',
+  patient:'Patient', clinician:'Clinician',
+  tabs:['Nutrients','Lab Tests','Warnings','Med Safety','Care Tips'],
+  tabIcons:['🧬','🔬','⚠️','🚨','💡'],
+  footerCollab:'Created in collaboration between',
+  footerDisc:'This tool is for informational and supportive use only.<br>Always follow your oncology team\'s specific instructions.<br>Not a substitute for professional medical advice.',
+  introNutrientP:'Vomiting and diarrhea cause your body to lose critical nutrients quickly. Here\'s what\'s being lost and how to replenish it.',
+  introNutrientC:'Key electrolytes and micronutrients depleted by chemotherapy-related GI toxicity. Tap each for clinical management details.',
+  introLabsP:'These are the blood and stool tests your care team will likely order. Ask your nurse what your results mean.',
+  introLabsC:'Recommended monitoring panel for chemotherapy-related GI toxicity.',
+  introWarnP:'Know when to act. Some symptoms need immediate attention.',
+  introWarnC:'CTCAE grading reference and escalation guidance for GI toxicity.',
+  introMedAlert:'⚠️ MEDICATION SAFETY — IMPORTANT',
+  introMedText:'Never start, stop, or change any medication without your oncology team\'s guidance. This section shows situations where common GI medications can cause serious harm in cancer patients.',
+  introTipsP:'Practical strategies to manage nausea, vomiting, and diarrhea day-to-day.',
+  introTipsC:'Patient counseling points for managing chemotherapy-induced GI toxicity at home.',
+  foodsLabel:'🍽️ Foods to Replenish',
+  suppPatLabel:'💊 Supplements / Treatment',
+  suppClinLabel:'💊 Replacement Protocol',
+  labTestLabel:'🔬 Lab Test',
+  normalRange:'Normal Range',
+  doNotUse:'🚫 DO NOT USE WHEN:',
+  usedFor:'Used for:',
+  safeToLabel:'✅ Generally safe when:',
+  clinNotesLabel:'📋 Clinical Notes',
+  normalWord:'Normal', criticalWord:'Critical',
+  urgentLabel:'Urgent',
+  trackerTitle:'📊 Daily Symptom Tracker',
+  trackerFields:['Vomiting episodes today','Diarrhea episodes today','Fluids consumed (oz)','Urine color (1=pale yellow, 5=dark amber)'],
+  trackerPlaceholders:['e.g. 3','e.g. 5','e.g. 40 oz','e.g. 2'],
+  trackerNote:'Screenshot and share with your care team at your next visit.',
+  numbersTitle:'📞 Keep These Numbers Handy',
+  numbersText:'Your Oncology Team: ___________________<br>After-Hours Nurse Line: ________________<br>Nearest ER: ___________________________<br>Emergency: 911',
+  goldenTitle:'🔑 The Golden Rule',
+  goldenText:'Before taking ANY over-the-counter GI medication during cancer treatment — even ones you\'ve safely used for years — check with your oncology team first. This includes herbal supplements, probiotics, and vitamins.',
+  ctcaeTitle:'CTCAE GRADING REFERENCE',
+  ctcaeText:'<strong>Grade 1:</strong> Mild; no intervention indicated<br><strong>Grade 2:</strong> Moderate; minimal local intervention<br><strong>Grade 3:</strong> Severe; hospitalization indicated<br><strong>Grade 4:</strong> Life-threatening; urgent intervention required<br><strong>Grade 5:</strong> Death',
+  checklistTitle:'CLINICAL COUNSELING CHECKLIST',
+  checklistItems:['Discuss anti-emetic regimen timing (prophylactic vs. rescue)','Review loperamide dosing protocol for CID','Confirm infection/colitis excluded before loperamide','Advise on oral rehydration solution preparation at home','Educate on warning signs requiring immediate care','Provide written after-hours contact information','Consider dietitian referral for Grade 2+ GI toxicity','Assess need for TPN/enteral nutrition if oral intake < 50% for > 5 days'],
+  labNote:'<strong>📋 Always bring your lab results to appointments.</strong> Keep a photo in your phone — important in emergencies.',
+},
+vi:{
+  headerLabel:'Công Cụ Hỗ Trợ Điều Trị Ung Thư',
+  headerTitle:'Hướng Dẫn Triệu Chứng Tiêu Hóa & Dinh Dưỡng',
+  headerSub:'Hóa Trị & Liệu Pháp Miễn Dịch · Hỗ Trợ Đường Tiêu Hóa',
+  patient:'Bệnh nhân', clinician:'Bác sĩ',
+  tabs:['Dinh Dưỡng','Xét Nghiệm','Cảnh Báo','An Toàn Thuốc','Lời Khuyên'],
+  tabIcons:['🧬','🔬','⚠️','🚨','💡'],
+  footerCollab:'Được tạo ra trong sự hợp tác giữa',
+  footerDisc:'Công cụ này chỉ dùng cho mục đích thông tin và hỗ trợ.<br>Luôn tuân theo hướng dẫn cụ thể của đội ngũ ung thư của bạn.<br>Không thay thế lời khuyên y tế chuyên nghiệp.',
+  introNutrientP:'Nôn mửa và tiêu chảy khiến cơ thể mất đi các chất dinh dưỡng quan trọng rất nhanh. Đây là những gì đang bị mất và cách bổ sung.',
+  introNutrientC:'Các chất điện giải và vi chất dinh dưỡng bị cạn kiệt do độc tính tiêu hóa liên quan đến hóa trị. Nhấn vào từng mục để xem chi tiết quản lý lâm sàng.',
+  introLabsP:'Đây là các xét nghiệm máu và phân mà đội ngũ chăm sóc của bạn có thể sẽ chỉ định. Hỏi y tá của bạn ý nghĩa của các kết quả.',
+  introLabsC:'Bảng theo dõi được khuyến nghị cho độc tính tiêu hóa liên quan đến hóa trị.',
+  introWarnP:'Biết khi nào cần hành động. Một số triệu chứng cần được chú ý ngay lập tức.',
+  introWarnC:'Tài liệu tham khảo phân loại CTCAE và hướng dẫn leo thang điều trị cho độc tính tiêu hóa.',
+  introMedAlert:'⚠️ AN TOÀN THUỐC — QUAN TRỌNG',
+  introMedText:'Không bao giờ bắt đầu, ngừng hoặc thay đổi bất kỳ loại thuốc nào mà không có sự hướng dẫn của đội ngũ ung thư. Phần này cho thấy các tình huống mà các thuốc tiêu hóa thông thường có thể gây hại nghiêm trọng cho bệnh nhân ung thư.',
+  introTipsP:'Các chiến lược thực tế để quản lý buồn nôn, nôn mửa và tiêu chảy hàng ngày.',
+  introTipsC:'Các điểm tư vấn bệnh nhân để quản lý độc tính tiêu hóa do hóa trị tại nhà.',
+  foodsLabel:'🍽️ Thực Phẩm Bổ Sung',
+  suppPatLabel:'💊 Bổ Sung / Điều Trị',
+  suppClinLabel:'💊 Phác Đồ Bổ Sung',
+  labTestLabel:'🔬 Xét Nghiệm',
+  normalRange:'Khoảng Bình Thường',
+  doNotUse:'🚫 KHÔNG DÙNG KHI:',
+  usedFor:'Dùng để:',
+  safeToLabel:'✅ Thường an toàn khi:',
+  clinNotesLabel:'📋 Ghi Chú Lâm Sàng',
+  normalWord:'Bình thường', criticalWord:'Nguy hiểm',
+  urgentLabel:'Khẩn cấp',
+  trackerTitle:'📊 Theo Dõi Triệu Chứng Hàng Ngày',
+  trackerFields:['Số lần nôn hôm nay','Số lần tiêu chảy hôm nay','Lượng dịch tiêu thụ (oz)','Màu nước tiểu (1=vàng nhạt, 5=vàng đậm)'],
+  trackerPlaceholders:['vd: 3 lần','vd: 5 lần','vd: 40 oz','vd: 2'],
+  trackerNote:'Chụp màn hình và chia sẻ với đội ngũ chăm sóc của bạn tại lần khám tiếp theo.',
+  numbersTitle:'📞 Lưu Sẵn Các Số Điện Thoại Này',
+  numbersText:'Đội Ngũ Ung Thư Của Bạn: _______________<br>Đường Dây Y Tá Ngoài Giờ: _____________<br>Phòng Cấp Cứu Gần Nhất: ______________<br>Cấp Cứu: 911',
+  goldenTitle:'🔑 Quy Tắc Vàng',
+  goldenText:'Trước khi dùng BẤT KỲ thuốc tiêu hóa không kê đơn nào trong thời gian điều trị ung thư — kể cả những thuốc bạn đã dùng an toàn nhiều năm — hãy hỏi đội ngũ ung thư của bạn trước. Điều này bao gồm cả thảo dược, men vi sinh và vitamin.',
+  ctcaeTitle:'TÀI LIỆU THAM KHẢO PHÂN LOẠI CTCAE',
+  ctcaeText:'<strong>Độ 1:</strong> Nhẹ; không cần can thiệp<br><strong>Độ 2:</strong> Trung bình; can thiệp tại chỗ tối thiểu<br><strong>Độ 3:</strong> Nặng; cần nhập viện<br><strong>Độ 4:</strong> Đe dọa tính mạng; cần can thiệp khẩn cấp<br><strong>Độ 5:</strong> Tử vong',
+  checklistTitle:'DANH SÁCH KIỂM TRA TƯ VẤN LÂM SÀNG',
+  checklistItems:['Thảo luận về thời điểm dùng thuốc chống nôn (dự phòng và cấp cứu)','Xem xét phác đồ liều loperamide cho tiêu chảy do hóa trị','Xác nhận đã loại trừ nhiễm trùng/viêm đại tràng trước khi dùng loperamide','Hướng dẫn chuẩn bị dung dịch bù nước đường uống tại nhà','Giáo dục về các dấu hiệu cảnh báo cần chăm sóc ngay lập tức','Cung cấp thông tin liên lạc bằng văn bản ngoài giờ làm việc','Xem xét giới thiệu chuyên gia dinh dưỡng cho độc tính tiêu hóa Độ 2+','Đánh giá nhu cầu dinh dưỡng tĩnh mạch/qua ống nếu lượng ăn vào < 50% trong > 5 ngày'],
+  labNote:'<strong>📋 Luôn mang theo kết quả xét nghiệm khi đến khám.</strong> Lưu ảnh trong điện thoại — quan trọng trong trường hợp khẩn cấp.',
+}
+};
+
+// ── NUTRIENT DATA ──────────────────────────────
+const nutrients = {
+en:[
+  {name:'Sodium',icon:'🧂',normal:'136–145 mEq/L',urgent:'< 125 mEq/L',
+   patient:'Lost heavily through vomiting and diarrhea. Critical for fluid balance and nerve function.',
+   clinician:'Hyponatremia common. Monitor serum Na⁺. Risk of cerebral edema if correction too rapid (max 8–10 mEq/L/day). Correct underlying GI losses concurrently.',
+   foods:['Broth / bouillon','Saltine crackers','Pretzels','Sports drinks (diluted)','Canned soup'],
+   supp:'Oral rehydration salts (ORS); IV normal saline if severe (Na⁺ < 125)',
+   labTest:'Serum Sodium (Na⁺)'},
+  {name:'Potassium',icon:'🍌',normal:'3.5–5.0 mEq/L',urgent:'< 3.0 mEq/L',
+   patient:'Lost rapidly with diarrhea and vomiting. Essential for heart rhythm and muscle function.',
+   clinician:'Hypokalemia increases arrhythmia risk, especially with cisplatin. ECG changes at K⁺ < 3.0. Magnesium must be repleted first or K⁺ correction will fail.',
+   foods:['Bananas','Boiled potatoes','Avocado','Orange juice','White beans','Yogurt'],
+   supp:'Oral KCl supplements; IV potassium with cardiac monitoring if K⁺ < 3.0',
+   labTest:'Serum Potassium (K⁺)'},
+  {name:'Magnesium',icon:'⚡',normal:'1.7–2.2 mg/dL',urgent:'< 1.2 mg/dL',
+   patient:'Depleted by diarrhea and many chemotherapy drugs (especially platinum-based). Needed for hundreds of body processes.',
+   clinician:'Cisplatin causes renal Mg²⁺ wasting — must replete before K⁺ will normalize. Refractory hypokalemia = think hypomagnesemia.',
+   foods:['Pumpkin seeds','Almonds','Dark chocolate','Spinach (if tolerated)','Black beans','Edamame'],
+   supp:'Oral magnesium glycinate or citrate; IV magnesium sulfate 1–2g if Mg²⁺ < 1.2',
+   labTest:'Serum Magnesium (Mg²⁺)'},
+  {name:'Phosphorus',icon:'🔋',normal:'2.5–4.5 mg/dL',urgent:'< 1.5 mg/dL',
+   patient:'Reduced absorption from GI damage and malnutrition. Critical for energy production in every cell.',
+   clinician:'Hypophosphatemia risk increases with refeeding syndrome. Monitor closely when reintroducing nutrition after prolonged emesis/poor intake.',
+   foods:['Dairy products','Eggs','Chicken','Fish','Lentils','Pumpkin seeds'],
+   supp:'Oral phosphate supplements (Neutra-Phos); IV phosphate if severe',
+   labTest:'Serum Phosphorus'},
+  {name:'Zinc',icon:'🛡️',normal:'70–120 µg/dL',urgent:'< 60 µg/dL',
+   patient:'Lost significantly through diarrhea. Important for immune function and taste perception — zinc deficiency can worsen treatment tolerance.',
+   clinician:'Zinc deficiency worsens mucositis and delays GI healing. Often overlooked. Supplement even when borderline if prolonged diarrhea.',
+   foods:['Oysters','Red meat (if tolerated)','Fortified cereals','Pumpkin seeds','Chickpeas'],
+   supp:'Oral zinc sulfate or gluconate 25–40 mg/day with food',
+   labTest:'Serum Zinc'},
+  {name:'Vitamin B12',icon:'🩸',normal:'200–900 pg/mL',urgent:'< 200 pg/mL',
+   patient:'Absorption impaired by GI mucosal damage and some chemotherapy agents (methotrexate, capecitabine).',
+   clinician:'Methotrexate directly impairs folate/B12 metabolism. Intramuscular B12 bypasses impaired gut absorption. Check both B12 and folate together.',
+   foods:['Eggs','Dairy','Fortified cereals','Meat and fish (if tolerated)'],
+   supp:'Sublingual or IM B12 1000 µg/month if oral absorption compromised',
+   labTest:'Serum Vitamin B12'},
+  {name:'Fluids / Hydration',icon:'💧',normal:'BUN 7–20 | Cr 0.6–1.2',urgent:'Urine output < 0.5 mL/kg/hr',
+   patient:'Severe fluid loss is the most immediate danger. Dehydration rapidly worsens all other electrolyte imbalances — and makes chemotherapy side effects much harder to tolerate.',
+   clinician:'Assess skin turgor, mucous membranes, orthostatic BP. BUN/Cr ratio > 20:1 suggests prerenal etiology. IV hydration threshold should be low in chemo patients.',
+   foods:['Water (small sips)','Clear broth','Oral rehydration solution','Ice chips','Electrolyte drinks'],
+   supp:'ORS for mild cases; IV NS or Lactated Ringer\'s for moderate-severe dehydration',
+   labTest:'BUN, Creatinine, Urine specific gravity'},
+],
+vi:[
+  {name:'Natri',icon:'🧂',normal:'136–145 mEq/L',urgent:'< 125 mEq/L',
+   patient:'Mất nhiều qua nôn mửa và tiêu chảy. Quan trọng cho cân bằng dịch và chức năng thần kinh.',
+   clinician:'Hạ natri máu thường gặp. Theo dõi Na⁺ huyết thanh. Nguy cơ phù não nếu bù natri quá nhanh (tối đa 8–10 mEq/L/ngày).',
+   foods:['Nước dùng / canh','Bánh quy mặn','Bánh pretzel','Nước thể thao (pha loãng)','Súp đóng hộp'],
+   supp:'Muối bù nước đường uống (ORS); nước muối sinh lý tĩnh mạch nếu nặng (Na⁺ < 125)',
+   labTest:'Natri huyết thanh (Na⁺)'},
+  {name:'Kali',icon:'🍌',normal:'3.5–5.0 mEq/L',urgent:'< 3.0 mEq/L',
+   patient:'Mất nhanh qua tiêu chảy và nôn mửa. Cần thiết cho nhịp tim và chức năng cơ bắp.',
+   clinician:'Hạ kali máu tăng nguy cơ loạn nhịp tim, đặc biệt với cisplatin. Biến đổi ECG khi K⁺ < 3.0. Cần bù magiê trước khi bù kali mới hiệu quả.',
+   foods:['Chuối','Khoai tây luộc','Bơ','Nước cam','Đậu trắng','Sữa chua'],
+   supp:'Bổ sung KCl đường uống; kali tĩnh mạch với theo dõi tim nếu K⁺ < 3.0',
+   labTest:'Kali huyết thanh (K⁺)'},
+  {name:'Magiê',icon:'⚡',normal:'1.7–2.2 mg/dL',urgent:'< 1.2 mg/dL',
+   patient:'Bị cạn kiệt bởi tiêu chảy và nhiều thuốc hóa trị (đặc biệt là các thuốc có bạch kim). Cần thiết cho hàng trăm quá trình trong cơ thể.',
+   clinician:'Cisplatin gây mất Mg²⁺ qua thận — phải bù magiê trước thì bù kali mới đạt. Hạ kali kháng trị = nghĩ đến thiếu magiê.',
+   foods:['Hạt bí','Hạnh nhân','Socola đen','Rau bina (nếu dung nạp được)','Đậu đen','Đậu nành non (edamame)'],
+   supp:'Magnesium glycinate hoặc citrate đường uống; magiê sulfate tĩnh mạch 1–2g nếu Mg²⁺ < 1.2',
+   labTest:'Magiê huyết thanh (Mg²⁺)'},
+  {name:'Phốt Pho',icon:'🔋',normal:'2.5–4.5 mg/dL',urgent:'< 1.5 mg/dL',
+   patient:'Hấp thụ giảm do tổn thương đường tiêu hóa và suy dinh dưỡng. Thiết yếu cho sản xuất năng lượng ở mọi tế bào.',
+   clinician:'Nguy cơ hạ phốt pho tăng với hội chứng cho ăn lại. Theo dõi chặt khi tái lập dinh dưỡng sau nôn mửa kéo dài.',
+   foods:['Sản phẩm từ sữa','Trứng','Thịt gà','Cá','Đậu lăng','Hạt bí'],
+   supp:'Bổ sung phosphate đường uống (Neutra-Phos); phosphate tĩnh mạch nếu nặng',
+   labTest:'Phốt pho huyết thanh'},
+  {name:'Kẽm',icon:'🛡️',normal:'70–120 µg/dL',urgent:'< 60 µg/dL',
+   patient:'Mất đáng kể qua tiêu chảy. Quan trọng cho miễn dịch và nhận thức vị giác — thiếu kẽm có thể làm giảm khả năng dung nạp điều trị.',
+   clinician:'Thiếu kẽm làm nặng thêm viêm niêm mạc và trì hoãn phục hồi tiêu hóa. Thường bị bỏ qua. Nên bổ sung khi tiêu chảy kéo dài dù chỉ ở mức giới hạn.',
+   foods:['Hàu','Thịt đỏ (nếu dung nạp được)','Ngũ cốc tăng cường','Hạt bí','Đậu xanh'],
+   supp:'Kẽm sulfate hoặc gluconate đường uống 25–40 mg/ngày cùng với thức ăn',
+   labTest:'Kẽm huyết thanh'},
+  {name:'Vitamin B12',icon:'🩸',normal:'200–900 pg/mL',urgent:'< 200 pg/mL',
+   patient:'Hấp thụ bị suy giảm do tổn thương niêm mạc tiêu hóa và một số thuốc hóa trị (methotrexate, capecitabine).',
+   clinician:'Methotrexate trực tiếp làm suy giảm chuyển hóa folate/B12. B12 tiêm bắp vượt qua hấp thụ ruột bị suy giảm. Kiểm tra cả B12 và folate cùng nhau.',
+   foods:['Trứng','Sữa và các sản phẩm từ sữa','Ngũ cốc tăng cường','Thịt và cá (nếu dung nạp được)'],
+   supp:'B12 ngậm dưới lưỡi hoặc tiêm bắp 1000 µg/tháng nếu hấp thụ đường uống bị tổn thương',
+   labTest:'Vitamin B12 huyết thanh'},
+  {name:'Dịch / Bù Nước',icon:'💧',normal:'Urê 7–20 | Creatinine 0.6–1.2',urgent:'Nước tiểu < 0.5 mL/kg/giờ',
+   patient:'Mất dịch nghiêm trọng là nguy hiểm tức thì nhất. Mất nước làm trầm trọng thêm nhanh chóng tất cả các mất cân bằng điện giải khác — và khiến tác dụng phụ của hóa trị khó chịu đựng hơn nhiều.',
+   clinician:'Đánh giá độ đàn hồi da, niêm mạc, huyết áp tư thế. Tỷ lệ BUN/Cr > 20:1 gợi ý nguyên nhân tiền thận. Ngưỡng truyền dịch tĩnh mạch nên thấp ở bệnh nhân hóa trị.',
+   foods:['Nước (nhấp từng ngụm nhỏ)','Nước dùng trong','Dung dịch bù nước đường uống','Đá vụn','Nước điện giải'],
+   supp:'ORS cho trường hợp nhẹ; nước muối sinh lý hoặc Lactated Ringer\'s tĩnh mạch cho mất nước vừa-nặng',
+   labTest:'Urê, Creatinine, Tỷ trọng nước tiểu'},
+]
+};
+
+// ── LAB DATA ──────────────────────────────
+const labs = {
+en:[
+  {name:'Serum Sodium (Na⁺)',reason:'Fluid/electrolyte balance',normal:'136–145 mEq/L',critical:'< 125 or > 155',bg:'white'},
+  {name:'Serum Potassium (K⁺)',reason:'Cardiac rhythm, muscle function',normal:'3.5–5.0 mEq/L',critical:'< 3.0 or > 6.0',bg:'white'},
+  {name:'Serum Magnesium (Mg²⁺)',reason:'Enzyme function, K⁺ repletion',normal:'1.7–2.2 mg/dL',critical:'< 1.2',bg:'white'},
+  {name:'Serum Phosphorus',reason:'Energy (ATP), bone health',normal:'2.5–4.5 mg/dL',critical:'< 1.5',bg:'white'},
+  {name:'Serum Calcium (Ca²⁺)',reason:'Nerve, muscle, bone function',normal:'8.5–10.5 mg/dL',critical:'< 7.0 or > 13',bg:'white'},
+  {name:'BUN / Creatinine',reason:'Hydration status, kidney function',normal:'7–20 / 0.6–1.2',critical:'BUN/Cr ratio > 20',bg:'white'},
+  {name:'CBC (Complete Blood Count)',reason:'Infection risk, anemia',normal:'Varies by component',critical:'ANC < 500, Hgb < 7',bg:'white'},
+  {name:'Serum Zinc',reason:'Immune function, wound healing',normal:'70–120 µg/dL',critical:'< 60',bg:'white'},
+  {name:'Vitamin B12',reason:'Nerve function, RBC production',normal:'200–900 pg/mL',critical:'< 200',bg:'white'},
+  {name:'Serum Albumin',reason:'Nutritional status, drug binding',normal:'3.5–5.0 g/dL',critical:'< 2.5',bg:'white'},
+  {name:'Serum Folate',reason:'Cell division, B12 interaction',normal:'2.7–17 ng/mL',critical:'< 2.7',bg:'white'},
+  {name:'Vitamin D (25-OH)',reason:'Bone health, immune function',normal:'30–100 ng/mL',critical:'< 12',bg:'white'},
+  {name:'Stool Culture / C. diff PCR / O&P',reason:'Rules out infectious cause of diarrhea before anti-diarrheal use. Tests for C. difficile, bacterial pathogens, and parasites.',normal:'Negative',critical:'Any positive — treat before loperamide',bg:'#fffbeb'},
+  {name:'Fecal Calprotectin',reason:'Protein released by WBCs in an inflamed gut. Elevated levels signal active intestinal inflammation — key for distinguishing immune-mediated colitis (checkpoint inhibitor irAE) from non-inflammatory diarrhea.',normal:'< 50 µg/g',critical:'> 200 µg/g = active inflammation',bg:'#eff6ff'},
+],
+vi:[
+  {name:'Natri huyết thanh (Na⁺)',reason:'Cân bằng dịch và điện giải',normal:'136–145 mEq/L',critical:'< 125 hoặc > 155',bg:'white'},
+  {name:'Kali huyết thanh (K⁺)',reason:'Nhịp tim, chức năng cơ bắp',normal:'3.5–5.0 mEq/L',critical:'< 3.0 hoặc > 6.0',bg:'white'},
+  {name:'Magiê huyết thanh (Mg²⁺)',reason:'Chức năng enzyme, bổ sung K⁺',normal:'1.7–2.2 mg/dL',critical:'< 1.2',bg:'white'},
+  {name:'Phốt pho huyết thanh',reason:'Năng lượng (ATP), sức khỏe xương',normal:'2.5–4.5 mg/dL',critical:'< 1.5',bg:'white'},
+  {name:'Canxi huyết thanh (Ca²⁺)',reason:'Chức năng thần kinh, cơ bắp, xương',normal:'8.5–10.5 mg/dL',critical:'< 7.0 hoặc > 13',bg:'white'},
+  {name:'Urê / Creatinine',reason:'Trạng thái dịch, chức năng thận',normal:'7–20 / 0.6–1.2',critical:'Tỷ lệ BUN/Cr > 20',bg:'white'},
+  {name:'Tổng Phân Tích Tế Bào Máu (CBC)',reason:'Nguy cơ nhiễm trùng, thiếu máu',normal:'Tùy từng chỉ số',critical:'ANC < 500, Hgb < 7',bg:'white'},
+  {name:'Kẽm huyết thanh',reason:'Chức năng miễn dịch, lành vết thương',normal:'70–120 µg/dL',critical:'< 60',bg:'white'},
+  {name:'Vitamin B12',reason:'Chức năng thần kinh, sản xuất hồng cầu',normal:'200–900 pg/mL',critical:'< 200',bg:'white'},
+  {name:'Albumin huyết thanh',reason:'Tình trạng dinh dưỡng, liên kết thuốc',normal:'3.5–5.0 g/dL',critical:'< 2.5',bg:'white'},
+  {name:'Folate huyết thanh',reason:'Phân bào, tương tác với B12',normal:'2.7–17 ng/mL',critical:'< 2.7',bg:'white'},
+  {name:'Vitamin D (25-OH)',reason:'Sức khỏe xương, chức năng miễn dịch',normal:'30–100 ng/mL',critical:'< 12',bg:'white'},
+  {name:'Cấy phân / PCR C. diff / Trứng và ký sinh trùng',reason:'Loại trừ nguyên nhân nhiễm trùng gây tiêu chảy trước khi dùng thuốc cầm tiêu chảy. Kiểm tra C. difficile, vi khuẩn gây bệnh và ký sinh trùng.',normal:'Âm tính',critical:'Bất kỳ kết quả dương tính nào — điều trị trước khi dùng loperamide',bg:'#fffbeb'},
+  {name:'Calprotectin phân',reason:'Protein được giải phóng bởi bạch cầu trong ruột bị viêm. Mức tăng cao báo hiệu viêm ruột đang hoạt động — chìa khóa để phân biệt viêm đại tràng miễn dịch (irAE do ức chế checkpoint) với tiêu chảy không viêm.',normal:'< 50 µg/g',critical:'> 200 µg/g = viêm đang hoạt động',bg:'#eff6ff'},
+]
+};
+
+// ── WARNING SIGNS ──────────────────────────────
+const warnings = {
+en:[
+  {level:'🚨 EMERGENCY',color:'#dc2626',bg:'#fef2f2',border:'#fca5a5',
+   action:'Call 911 or go to ER immediately',
+   items:['Blood in vomit or stool (bright red or dark/tarry)','Fainting or loss of consciousness','Severe chest pain or racing heartbeat','Confusion or inability to speak clearly','Seizure','No urination 8+ hours, sunken eyes, extreme dizziness','High fever (> 38.5°C / 101.3°F) with diarrhea — possible sepsis']},
+  {level:'⚡ URGENT',color:'#ea580c',bg:'#fff7ed',border:'#fdba74',
+   action:'Call your oncology team today',
+   items:['More than 6–7 episodes of diarrhea or vomiting in 24 hours','Unable to keep any fluids down for more than 4 hours','Muscle cramps or weakness (potassium/magnesium)','Numbness or tingling in hands/feet','Persistent dizziness when standing','Dark yellow or amber urine / no urination 6+ hours','Abdominal pain that is worsening']},
+  {level:'👁️ MONITOR',color:'#d97706',bg:'#fffbeb',border:'#fcd34d',
+   action:'Report at next appointment',
+   items:['3–5 loose stools per day','Nausea limiting food/fluid intake','Mild fatigue or weakness','Loss of appetite lasting more than 2 days','Mouth sores making eating difficult','Unexpected weight loss (> 2 lbs in a week)']},
+],
+vi:[
+  {level:'🚨 KHẨN CẤP',color:'#dc2626',bg:'#fef2f2',border:'#fca5a5',
+   action:'Gọi 911 hoặc đến phòng cấp cứu ngay',
+   items:['Máu trong nôn hoặc phân (đỏ tươi hoặc đen/như hắc ín)','Ngất xỉu hoặc mất ý thức','Đau ngực dữ dội hoặc tim đập nhanh','Lú lẫn hoặc không nói rõ ràng được','Co giật','Không có nước tiểu 8+ giờ, mắt trũng, chóng mặt cực độ','Sốt cao (> 38.5°C / 101.3°F) kèm tiêu chảy — có thể nhiễm trùng huyết']},
+  {level:'⚡ GẤP',color:'#ea580c',bg:'#fff7ed',border:'#fdba74',
+   action:'Gọi cho đội ngũ ung thư hôm nay',
+   items:['Hơn 6–7 lần tiêu chảy hoặc nôn trong 24 giờ','Không giữ được bất kỳ chất lỏng nào trong hơn 4 giờ','Chuột rút hoặc yếu cơ bắp (thiếu kali/magiê)','Tê hoặc ngứa ran ở tay/chân','Chóng mặt liên tục khi đứng','Nước tiểu vàng đậm hoặc màu hổ phách / không có nước tiểu 6+ giờ','Đau bụng ngày càng nặng hơn']},
+  {level:'👁️ THEO DÕI',color:'#d97706',bg:'#fffbeb',border:'#fcd34d',
+   action:'Báo cáo tại lần khám tiếp theo',
+   items:['3–5 lần phân lỏng mỗi ngày','Buồn nôn hạn chế ăn uống','Mệt mỏi hoặc yếu nhẹ','Mất cảm giác thèm ăn hơn 2 ngày','Loét miệng gây khó ăn','Sụt cân không rõ nguyên nhân (> 1 kg trong một tuần)']},
+]
+};
+
+// ── MED SAFETY DATA ──────────────────────────────
+const meds = {
+en:[
+  {drug:'Loperamide (Imodium®)',icon:'🚫',cat:'Anti-Diarrheal',
+   usedFor:'Chemotherapy-induced diarrhea — slows intestinal movement to reduce stool frequency.',
+   items:[
+     {c:'C. difficile (C. diff) infection',r:'Loperamide traps toxins in the colon, potentially causing toxic megacolon — a life-threatening emergency.',tip:'If you\'ve recently taken antibiotics and now have diarrhea, tell your team before taking any anti-diarrheal. C. diff testing comes first.'},
+     {c:'Immunotherapy-induced colitis (checkpoint inhibitor colitis)',r:'In patients on pembrolizumab/Keytruda®, nivolumab/Opdivo®, or ipilimumab/Yervoy®, diarrhea may signal immune-mediated colitis. This requires corticosteroids — NOT anti-diarrheals.',tip:'If you\'re on immunotherapy and have diarrhea, do NOT take Imodium without calling your team first. This type of diarrhea is different and potentially serious.'},
+     {c:'Bloody stool or stool with mucus',r:'Indicates possible invasive bacterial infection. Slowing gut motility traps bacteria and toxins.',tip:'Blood or mucus in stool = call your team immediately. No Imodium.'},
+     {c:'Fever (> 38.3°C / 101°F) with diarrhea',r:'Suggests infectious cause. Anti-motility agents can worsen bacterial infections and promote toxic megacolon.',tip:'Fever + diarrhea is an emergency sign. Do not self-treat with Imodium.'},
+     {c:'Abdominal distension or possible bowel obstruction',r:'Loperamide further slows the gut and can worsen obstruction, risking bowel perforation.',tip:'Hard, unusually bloated, or very tender abdomen — stop loperamide and call your team.'},
+     {c:'Pseudomembranous colitis (antibiotic-associated)',r:'Broad-spectrum antibiotics during chemotherapy can cause this serious colitis. Loperamide worsens toxin retention.',tip:'Diarrhea after antibiotics — rule out C. diff before any anti-diarrheal.'},
+     {c:'Active ulcerative colitis flare',r:'Risk of toxic megacolon. Anti-motility agents contraindicated during active IBD flares.',tip:'Patients with IBD must discuss anti-diarrheal use with their care team.'},
+   ],
+   clinNote:'Per ASCO guidelines, rule out infection and immune-mediated colitis before initiating loperamide in any checkpoint inhibitor patient. Irinotecan protocol: 4mg loading, then 2mg q2-4h, max 16mg/day for late-onset diarrhea. No response at 24h → escalate to octreotide. Grade 3–4: hospitalize, IV fluids, hold chemo.',
+   safeTo:'Uncomplicated chemotherapy-induced diarrhea (no fever, no blood, no infection, no immunotherapy colitis) after oncology team confirms diagnosis.'},
+  {drug:'Ondansetron / 5-HT3 Antagonists',icon:'⚡',cat:'Anti-Nausea',brands:'Zofran®, Kytril®, Aloxi®',
+   usedFor:'Prevention and treatment of chemotherapy-induced nausea and vomiting (CINV).',
+   items:[
+     {c:'Concurrent QT-prolonging chemotherapy drugs',r:'Ondansetron prolongs the QT interval. Combined with chemo drugs that also prolong QT (dasatinib, crizotinib, arsenic trioxide, panobinostat), risk of life-threatening arrhythmia increases significantly.',tip:'Ask your pharmacist: "Does my chemo drug affect heart rhythm?" Your team may switch to palonosetron.'},
+     {c:'Electrolyte imbalances (low K⁺, Mg²⁺, or Ca²⁺)',r:'Electrolyte depletion from GI losses worsens QT prolongation risk from ondansetron — a compounding danger in chemo patients.',tip:'This is one reason why replacing lost electrolytes matters even for nausea medication safety.'},
+     {c:'Concurrent SSRIs, SNRIs, MAOIs, or other serotonergic drugs',r:'Serotonin syndrome risk when combined with antidepressants (sertraline, fluoxetine, venlafaxine): confusion, muscle twitching, high fever, rapid heart rate.',tip:'Tell your oncology team about ALL medications including antidepressants. Never assume two prescriptions are safe together.'},
+     {c:'Known long QT syndrome or history of serious arrhythmia',r:'Absolute contraindication to ondansetron. An alternative antiemetic class must be used.',tip:'If you have a heart rhythm history, make sure your oncologist knows before you receive any anti-nausea medication.'},
+   ],
+   clinNote:'IV ondansetron 32mg single dose no longer recommended — max single IV dose is 16mg (QT risk). Monitor ECG in high-risk patients. Palonosetron preferred for QT-prolonging regimens and delayed CINV.',
+   safeTo:'Most chemotherapy patients after cardiac risk and drug interaction review. Palonosetron preferred for delayed CINV and QT-prolonging regimens.'},
+  {drug:'Metoclopramide (Reglan®)',icon:'🧠',cat:'Anti-Nausea / Prokinetic',
+   usedFor:'Nausea, vomiting, and gastroparesis. Increases gut motility (opposite of loperamide).',
+   items:[
+     {c:'Parkinson\'s disease or concurrent dopaminergic medications',r:'Metoclopramide blocks dopamine receptors. In Parkinson\'s patients or those on dopamine agonists (pramipexole, levodopa/carbidopa), can precipitate a severe Parkinsonian crisis.',tip:'If you take any Parkinson\'s medication, tell your oncologist. Metoclopramide is very likely not safe for you.'},
+     {c:'Bowel obstruction, GI perforation, or GI bleeding',r:'Prokinetics are absolutely contraindicated with obstruction — increased pressure can cause perforation.',tip:'Severe abdominal pain with no gas/stool — emergency. Do not take metoclopramide.'},
+     {c:'History of tardive dyskinesia or extrapyramidal reactions',r:'Metoclopramide commonly causes extrapyramidal effects (muscle rigidity, restlessness, involuntary movements). Prior history is a strong contraindication.',tip:'If you\'ve ever had uncontrollable muscle movements from any medication, tell your team.'},
+     {c:'Pheochromocytoma (adrenal tumor)',r:'Metoclopramide can trigger a life-threatening hypertensive crisis.',tip:'If you have or have had an adrenal tumor, inform your entire care team.'},
+   ],
+   clinNote:'Risk of irreversible tardive dyskinesia increases with duration — avoid beyond 12 weeks. Use lowest effective dose. Diphenhydramine 25mg pre-treatment reduces akathisia risk. Reduce dose in renal impairment (CrCl < 40 mL/min).',
+   safeTo:'Short-term use for CINV when 5-HT3 antagonists are insufficient, after dopamine-related history and obstruction are excluded.'},
+  {drug:'Dexamethasone (Decadron®)',icon:'💉',cat:'Anti-Nausea / Steroid',
+   usedFor:'Prevention of acute and delayed CINV; primary treatment for immunotherapy-related GI inflammation (irAE colitis).',
+   items:[
+     {c:'Active or suspected infection (especially during neutropenic periods)',r:'Steroids suppress immune function. In neutropenic patients, dexamethasone can mask fever and hide early signs of sepsis, critically delaying treatment.',tip:'During neutropenic periods, report ANY new symptoms even if you feel okay — steroids can hide that you\'re seriously ill.'},
+     {c:'Uncontrolled diabetes',r:'Dexamethasone causes significant blood sugar spikes. In diabetics, this can become dangerous without insulin dose adjustment.',tip:'Check blood sugar more frequently on dexamethasone days. Tell your team about readings above 250 mg/dL.'},
+     {c:'Active peptic ulcer disease or history of GI bleeding',r:'Steroids can worsen or trigger GI bleeding, especially combined with NSAIDs.',tip:'If you have a history of ulcers or stomach bleeding, tell your team. A stomach-protecting medication (PPI) may be prescribed alongside steroids.'},
+     {c:'Concurrent live vaccines',r:'Immune suppression makes live vaccines (live shingles, MMR, live flu nasal spray) dangerous.',tip:'Do not get any vaccines during chemotherapy without your oncologist\'s specific approval.'},
+   ],
+   clinNote:'Short courses (1–3 days) for CINV have far better risk profile than prolonged use. Monitor fasting glucose in diabetics. NSAIDs + dexamethasone = multiplied GI bleeding risk — add PPI prophylaxis. In checkpoint inhibitor patients: high-dose steroids (1–2 mg/kg prednisone-equivalent) are first-line for irAE colitis.',
+   safeTo:'Short-term CINV prevention in most patients, with glucose monitoring in diabetics and infection-masking vigilance in neutropenic patients.'},
+  {drug:'Aprepitant / Fosaprepitant (Emend®)',icon:'🔗',cat:'Anti-Nausea — NK1 Antagonist',
+   usedFor:'Prevention of delayed CINV, particularly with highly emetogenic regimens (cisplatin-based, AC chemotherapy).',
+   items:[
+     {c:'Concurrent pimozide (Orap®) or cisapride',r:'Aprepitant is a strong CYP3A4 inhibitor — dramatically raises blood levels of pimozide and cisapride, causing life-threatening arrhythmia. Absolute contraindication.',tip:'Tell your oncologist and pharmacist about every medication, including psychiatric medications.'},
+     {c:'Warfarin or other anticoagulants (blood thinners)',r:'Aprepitant significantly decreases INR, weakening warfarin\'s clot-preventing effect. Close INR monitoring required.',tip:'If you take warfarin (Coumadin®), your blood-clotting levels need extra monitoring. Don\'t adjust your dose without guidance.'},
+     {c:'Oral hormonal contraceptives (the pill)',r:'Aprepitant reduces contraceptive pill effectiveness. Pregnancy protection is reduced during treatment and for 1 month after.',tip:'Use additional contraception (condoms, IUD) if on the pill during a chemotherapy course that includes aprepitant.'},
+     {c:'Chemotherapy drugs with narrow therapeutic windows',r:'Aprepitant alters CYP3A4 metabolism of several chemo agents (docetaxel, etoposide, ifosfamide, certain TKIs), potentially increasing toxicity or reducing efficacy.',tip:'Always report new or unusual side effects after starting a new medication combination.'},
+   ],
+   clinNote:'Strong CYP3A4 inhibitor; moderate CYP2C9 inducer. Comprehensive drug interaction review mandatory. IV fosaprepitant can cause infusion-site reactions with peripheral IV.',
+   safeTo:'Use for highly emetogenic regimens after full drug interaction screening. CYP3A4 interaction check is mandatory.'},
+],
+vi:[
+  {drug:'Loperamide (Imodium®)',icon:'🚫',cat:'Thuốc Cầm Tiêu Chảy',
+   usedFor:'Tiêu chảy do hóa trị — làm chậm nhu động ruột để giảm tần suất đi ngoài.',
+   items:[
+     {c:'Nhiễm khuẩn Clostridioides difficile (C. diff)',r:'Loperamide giữ độc tố lại trong đại tràng, có thể gây phình đại tràng nhiễm độc — tình trạng khẩn cấp đe dọa tính mạng. TUYỆT ĐỐI không dùng khi đã xác nhận hoặc nghi ngờ C. diff.',tip:'Nếu bạn vừa dùng kháng sinh và nay bị tiêu chảy, hãy nói với đội điều trị trước khi dùng bất kỳ thuốc cầm tiêu chảy nào. Phải xét nghiệm C. diff trước.'},
+     {c:'Viêm đại tràng do liệu pháp miễn dịch (ức chế điểm kiểm soát miễn dịch)',r:'Ở bệnh nhân dùng pembrolizumab/Keytruda®, nivolumab/Opdivo®, hoặc ipilimumab/Yervoy®, tiêu chảy có thể báo hiệu viêm đại tràng miễn dịch. Cần corticosteroid — KHÔNG phải thuốc cầm tiêu chảy.',tip:'Nếu bạn đang điều trị miễn dịch và bị tiêu chảy, ĐỪNG dùng Imodium mà không gọi cho đội điều trị trước. Loại tiêu chảy này khác và có thể nghiêm trọng.'},
+     {c:'Phân có máu hoặc có chất nhầy',r:'Báo hiệu có thể nhiễm khuẩn xâm lấn. Làm chậm nhu động ruột sẽ giữ vi khuẩn và độc tố bên trong đại tràng.',tip:'Máu hoặc chất nhầy trong phân = gọi cho đội điều trị ngay. Không dùng Imodium.'},
+     {c:'Sốt cao (> 38.3°C / 101°F) kèm tiêu chảy',r:'Gợi ý nguyên nhân nhiễm trùng. Thuốc ức chế nhu động có thể làm nặng thêm nhiễm trùng vi khuẩn và thúc đẩy phình đại tràng nhiễm độc.',tip:'Sốt + tiêu chảy là dấu hiệu khẩn cấp. Không tự điều trị bằng Imodium.'},
+     {c:'Chướng bụng hoặc nghi ngờ tắc ruột',r:'Loperamide làm ruột chậm hơn nữa và có thể làm nặng thêm tắc nghẽn, có nguy cơ thủng ruột.',tip:'Bụng cứng, phồng bất thường hoặc đau nhiều — ngừng loperamide và gọi cho đội điều trị.'},
+     {c:'Viêm đại tràng giả mạc (liên quan đến kháng sinh)',r:'Kháng sinh phổ rộng dùng trong hóa trị có thể gây viêm đại tràng nghiêm trọng này. Loperamide làm trầm trọng thêm việc giữ độc tố.',tip:'Tiêu chảy bắt đầu sau khi dùng kháng sinh — phải loại trừ C. diff trước khi dùng bất kỳ thuốc cầm tiêu chảy nào.'},
+     {c:'Đợt cấp viêm loét đại tràng đang hoạt động',r:'Nguy cơ phình đại tràng nhiễm độc. Thuốc ức chế nhu động chống chỉ định trong đợt cấp bệnh viêm ruột đang hoạt động.',tip:'Bệnh nhân viêm ruột phải thảo luận với đội điều trị trước khi dùng bất kỳ thuốc cầm tiêu chảy nào.'},
+   ],
+   clinNote:'Theo hướng dẫn ASCO, loại trừ nhiễm trùng và viêm đại tràng miễn dịch trước khi bắt đầu loperamide ở bất kỳ bệnh nhân nào dùng ức chế checkpoint. Phác đồ irinotecan: 4mg liều nạp, sau đó 2mg mỗi 2-4h, tối đa 16mg/ngày. Không đáp ứng sau 24h → tăng lên octreotide. Độ 3–4: nhập viện, truyền dịch tĩnh mạch, ngừng hóa trị.',
+   safeTo:'Tiêu chảy không biến chứng do hóa trị (không sốt, không có máu, không nhiễm trùng, không viêm đại tràng miễn dịch) — sau khi đội ngũ ung thư xác nhận chẩn đoán.'},
+  {drug:'Ondansetron / Thuốc đối kháng 5-HT3',icon:'⚡',cat:'Thuốc Chống Nôn',brands:'Zofran®, Kytril®, Aloxi®',
+   usedFor:'Phòng ngừa và điều trị buồn nôn và nôn do hóa trị (CINV).',
+   items:[
+     {c:'Dùng đồng thời thuốc hóa trị làm kéo dài QT',r:'Ondansetron kéo dài khoảng QT. Kết hợp với thuốc hóa trị cũng kéo dài QT (dasatinib, crizotinib, trioxide arsen, panobinostat), nguy cơ loạn nhịp đe dọa tính mạng tăng đáng kể.',tip:'Hỏi dược sĩ của bạn: "Thuốc hóa trị của tôi có ảnh hưởng đến nhịp tim không?" Đội điều trị có thể đổi sang palonosetron.'},
+     {c:'Rối loạn điện giải (K⁺, Mg²⁺ hoặc Ca²⁺ thấp)',r:'Mất điện giải do tổn thất tiêu hóa trực tiếp làm nặng thêm nguy cơ kéo dài QT từ ondansetron — nguy hiểm kép ở bệnh nhân hóa trị.',tip:'Đây là một lý do tại sao bổ sung điện giải bị mất quan trọng ngay cả đối với an toàn của thuốc chống nôn.'},
+     {c:'Dùng đồng thời SSRIs, SNRIs, MAOIs hoặc thuốc tác động serotonin khác',r:'Nguy cơ hội chứng serotonin khi kết hợp với thuốc chống trầm cảm (sertraline, fluoxetine, venlafaxine): lú lẫn, co giật cơ, sốt cao, nhịp tim nhanh.',tip:'Nói với đội ngũ ung thư về TẤT CẢ các thuốc bao gồm thuốc chống trầm cảm. Đừng bao giờ cho rằng hai đơn thuốc an toàn khi dùng cùng nhau.'},
+     {c:'Hội chứng QT kéo dài đã biết hoặc tiền sử loạn nhịp tim nghiêm trọng',r:'Chống chỉ định tuyệt đối với ondansetron. Phải sử dụng nhóm thuốc chống nôn khác.',tip:'Nếu bạn có tiền sử rối loạn nhịp tim, hãy đảm bảo bác sĩ ung thư biết trước khi bạn dùng bất kỳ thuốc chống nôn nào.'},
+   ],
+   clinNote:'Liều tiêm tĩnh mạch ondansetron 32mg đơn lẻ không còn được khuyến nghị — liều tĩnh mạch đơn tối đa là 16mg (nguy cơ QT). Theo dõi ECG ở bệnh nhân nguy cơ cao. Palonosetron được ưu tiên cho các phác đồ kéo dài QT và CINV muộn.',
+   safeTo:'Hầu hết bệnh nhân hóa trị sau khi xem xét nguy cơ tim và tương tác thuốc. Palonosetron được ưu tiên cho CINV muộn và các phác đồ kéo dài QT.'},
+  {drug:'Metoclopramide (Reglan®)',icon:'🧠',cat:'Thuốc Chống Nôn / Prokinetic',
+   usedFor:'Buồn nôn, nôn mửa và liệt dạ dày. Tăng nhu động ruột (ngược với loperamide).',
+   items:[
+     {c:'Bệnh Parkinson hoặc đang dùng thuốc dopaminergic',r:'Metoclopramide chặn thụ thể dopamine. Ở bệnh nhân Parkinson hoặc dùng thuốc chủ vận dopamine (pramipexole, levodopa/carbidopa), có thể gây khủng hoảng Parkinson nghiêm trọng.',tip:'Nếu bạn dùng bất kỳ thuốc Parkinson nào, hãy nói với bác sĩ ung thư. Metoclopramide rất có thể không an toàn cho bạn.'},
+     {c:'Tắc ruột, thủng tiêu hóa hoặc xuất huyết tiêu hóa',r:'Thuốc kích thích nhu động tuyệt đối chống chỉ định khi tắc ruột — áp lực tăng có thể gây thủng.',tip:'Đau bụng dữ dội không có hơi/phân — khẩn cấp. Đừng uống metoclopramide.'},
+     {c:'Tiền sử rối loạn vận động muộn hoặc phản ứng ngoại tháp',r:'Metoclopramide thường gây tác dụng phụ ngoại tháp (cứng cơ, bồn chồn, cử động bất tự chủ). Tiền sử là chống chỉ định mạnh.',tip:'Nếu bạn từng có cử động cơ không kiểm soát được từ bất kỳ thuốc nào, hãy nói với đội điều trị.'},
+     {c:'U tủy thượng thận (pheochromocytoma)',r:'Metoclopramide có thể gây khủng hoảng tăng huyết áp đe dọa tính mạng.',tip:'Nếu bạn có hoặc đã có khối u tuyến thượng thận, hãy thông báo cho toàn bộ đội điều trị.'},
+   ],
+   clinNote:'Nguy cơ rối loạn vận động muộn không hồi phục tăng theo thời gian — tránh dùng quá 12 tuần. Dùng liều thấp nhất có hiệu quả. Diphenhydramine 25mg trước điều trị giảm nguy cơ bồn chồn. Giảm liều khi suy thận (CrCl < 40 mL/min).',
+   safeTo:'Dùng ngắn hạn cho CINV khi thuốc đối kháng 5-HT3 không đủ, sau khi đã loại trừ tiền sử liên quan đến dopamine và tắc ruột.'},
+  {drug:'Dexamethasone (Decadron®)',icon:'💉',cat:'Thuốc Chống Nôn / Corticosteroid',
+   usedFor:'Phòng ngừa CINV cấp tính và muộn; điều trị chính cho viêm tiêu hóa liên quan đến liệu pháp miễn dịch (viêm đại tràng irAE).',
+   items:[
+     {c:'Nhiễm trùng hệ thống đang hoạt động hoặc nghi ngờ (đặc biệt trong thời kỳ giảm bạch cầu trung tính)',r:'Steroid ức chế chức năng miễn dịch. Ở bệnh nhân giảm bạch cầu trung tính, dexamethasone có thể che khuất sốt và ẩn đi các dấu hiệu sớm của nhiễm trùng huyết.',tip:'Trong thời kỳ giảm bạch cầu trung tính, hãy báo cáo BẤT KỲ triệu chứng mới nào dù bạn cảm thấy ổn — steroid có thể che khuất việc bạn đang bệnh nặng.'},
+     {c:'Đái tháo đường không kiểm soát',r:'Dexamethasone gây tăng đường huyết đáng kể. Ở bệnh nhân đái tháo đường, điều này có thể trở nên nguy hiểm nếu không điều chỉnh liều insulin.',tip:'Kiểm tra đường huyết thường xuyên hơn vào những ngày dùng dexamethasone. Báo cáo cho đội điều trị khi kết quả trên 250 mg/dL.'},
+     {c:'Loét dạ dày tá tràng đang hoạt động hoặc tiền sử xuất huyết tiêu hóa',r:'Steroid có thể làm nặng thêm hoặc gây xuất huyết tiêu hóa, đặc biệt khi kết hợp với NSAIDs.',tip:'Nếu bạn có tiền sử loét hoặc chảy máu dạ dày, hãy nói với đội điều trị. Thuốc bảo vệ dạ dày (PPI) có thể được kê đơn kèm steroid.'},
+     {c:'Vắc xin sống đồng thời',r:'Ức chế miễn dịch khiến vắc xin sống (vắc xin Herpes zoster sống, MMR, xịt mũi cúm sống) nguy hiểm.',tip:'Không tiêm bất kỳ vắc xin nào trong quá trình hóa trị mà không có sự chấp thuận cụ thể của bác sĩ ung thư.'},
+   ],
+   clinNote:'Đợt ngắn (1–3 ngày) cho CINV có hồ sơ nguy cơ tốt hơn nhiều so với sử dụng kéo dài. Theo dõi đường huyết lúc đói ở bệnh nhân đái tháo đường. NSAIDs + dexamethasone = nguy cơ xuất huyết tiêu hóa nhân lên — thêm dự phòng PPI. Ở bệnh nhân ức chế checkpoint: steroid liều cao (1–2 mg/kg tương đương prednisone) là điều trị đầu tay cho viêm đại tràng irAE.',
+   safeTo:'Phòng ngừa CINV ngắn hạn ở hầu hết bệnh nhân, với theo dõi đường huyết ở bệnh nhân đái tháo đường và cảnh giác che khuất nhiễm trùng ở bệnh nhân giảm bạch cầu trung tính.'},
+  {drug:'Aprepitant / Fosaprepitant (Emend®)',icon:'🔗',cat:'Thuốc Chống Nôn — Đối Kháng NK1',
+   usedFor:'Phòng ngừa CINV muộn, đặc biệt với các phác đồ gây nôn mạnh (dựa trên cisplatin, hóa trị AC).',
+   items:[
+     {c:'Dùng đồng thời pimozide (Orap®) hoặc cisapride',r:'Aprepitant là chất ức chế CYP3A4 mạnh — làm tăng mạnh nồng độ máu của pimozide và cisapride, gây loạn nhịp tim đe dọa tính mạng. Chống chỉ định tuyệt đối.',tip:'Nói với bác sĩ ung thư và dược sĩ về mọi thuốc bạn đang dùng, kể cả thuốc tâm thần kinh.'},
+     {c:'Warfarin hoặc thuốc chống đông máu khác',r:'Aprepitant làm giảm đáng kể INR, làm suy yếu tác dụng ngăn đông máu của warfarin. Cần theo dõi INR chặt chẽ.',tip:'Nếu bạn dùng warfarin (Coumadin®), mức đông máu của bạn cần được theo dõi thêm. Không tự điều chỉnh liều mà không có hướng dẫn.'},
+     {c:'Thuốc tránh thai nội tiết tố đường uống (viên tránh thai)',r:'Aprepitant làm giảm hiệu quả của viên tránh thai. Khả năng bảo vệ thai kỳ giảm trong suốt quá trình điều trị và trong 1 tháng sau đó.',tip:'Sử dụng biện pháp tránh thai bổ sung (bao cao su, dụng cụ tử cung) nếu đang uống thuốc tránh thai trong đợt hóa trị có aprepitant.'},
+     {c:'Thuốc hóa trị có phạm vi điều trị hẹp',r:'Aprepitant thay đổi chuyển hóa CYP3A4 của một số thuốc hóa trị (docetaxel, etoposide, ifosfamide, một số TKIs), có thể tăng độc tính.',tip:'Luôn báo cáo các tác dụng phụ mới hoặc bất thường sau khi bắt đầu kết hợp thuốc mới.'},
+   ],
+   clinNote:'Ức chế CYP3A4 mạnh; cảm ứng CYP2C9 vừa phải. Bắt buộc phải xem xét toàn diện các tương tác thuốc. Fosaprepitant tĩnh mạch có thể gây phản ứng tại chỗ tiêm khi dùng đường ngoại vi.',
+   safeTo:'Dùng cho các phác đồ gây nôn mạnh sau khi sàng lọc đầy đủ tương tác thuốc. Kiểm tra tương tác CYP3A4 là bắt buộc.'},
+]
+};
+
+// ── TIPS DATA ──────────────────────────────
+const tips = {
+en:[
+  {icon:'🍽️',title:'Small, Frequent Meals',text:'Eat 6–8 small meals or snacks throughout the day rather than 3 large ones. A full stomach worsens nausea.'},
+  {icon:'❄️',title:'Cold or Room-Temp Foods',text:'Cold foods have less smell and taste, which helps with nausea. Try cold pasta, yogurt, crackers, or popsicles.'},
+  {icon:'💧',title:'Sip — Don\'t Gulp',text:'Drink fluids slowly and steadily throughout the day. Drinking too quickly can trigger vomiting.'},
+  {icon:'🍚',title:'BRAT Diet for Diarrhea',text:'Bananas, Rice, Applesauce, Toast — bland, easy-to-digest foods that help bind loose stools.'},
+  {icon:'🚫',title:'Foods to Avoid',text:'Greasy, fried, or spicy foods, dairy (during active diarrhea), raw foods, alcohol, and high-fiber foods during flares.'},
+  {icon:'⏰',title:'Time Your Anti-Nausea Meds',text:'Take anti-nausea medication 30–60 minutes before eating, if your doctor prescribed them for before meals.'},
+  {icon:'🛋️',title:'Rest After Eating',text:'Sit upright for at least 30 minutes after meals. Lying flat immediately after eating worsens nausea and reflux.'},
+  {icon:'📝',title:'Track Your Symptoms',text:'Keep a daily log of episodes, what you ate, and how you felt. Your team can use this to adjust your treatment.'},
+],
+vi:[
+  {icon:'🍽️',title:'Bữa Ăn Nhỏ, Thường Xuyên',text:'Ăn 6–8 bữa nhỏ hoặc bữa phụ trong ngày thay vì 3 bữa lớn. Dạ dày đầy làm nặng thêm buồn nôn.'},
+  {icon:'❄️',title:'Thức Ăn Lạnh hoặc Nhiệt Độ Phòng',text:'Thức ăn lạnh có ít mùi và vị hơn, giúp giảm buồn nôn. Thử mì ống lạnh, sữa chua, bánh quy giòn hoặc kem que.'},
+  {icon:'💧',title:'Nhấp Từng Ngụm Nhỏ',text:'Uống dịch từ từ và đều đặn trong ngày. Uống quá nhanh có thể kích hoạt nôn mửa.'},
+  {icon:'🍚',title:'Chế Độ Ăn BRAT cho Tiêu Chảy',text:'Chuối (Banana), Cơm (Rice), Nước táo (Applesauce), Bánh mì nướng (Toast) — thức ăn nhạt, dễ tiêu, giúp làm đặc phân lỏng.'},
+  {icon:'🚫',title:'Thức Ăn Cần Tránh',text:'Thức ăn nhiều dầu mỡ, chiên xào, cay; sữa (khi đang tiêu chảy); thức ăn sống; rượu bia; thức ăn nhiều chất xơ trong giai đoạn bùng phát.'},
+  {icon:'⏰',title:'Đúng Giờ Uống Thuốc Chống Nôn',text:'Uống thuốc chống nôn 30–60 phút trước khi ăn, nếu bác sĩ kê đơn trước bữa ăn.'},
+  {icon:'🛋️',title:'Nghỉ Ngơi Sau Khi Ăn',text:'Ngồi thẳng ít nhất 30 phút sau bữa ăn. Nằm xuống ngay sau khi ăn làm nặng thêm buồn nôn và trào ngược dạ dày.'},
+  {icon:'📝',title:'Theo Dõi Triệu Chứng',text:'Ghi chép hàng ngày về số lần, những gì bạn ăn và cảm giác của bạn. Đội điều trị có thể dùng thông tin này để điều chỉnh điều trị.'},
+]
+};
+
+// ──────────────────────────────────────────
+// RENDER ENGINE
+// ──────────────────────────────────────────
+function setLang(l) {
+  lang = l;
+  document.getElementById('lang-sel').value = l;
+  renderAll();
+}
+function setMode(m) {
+  mode = m;
+  document.body.classList.toggle('clinician-mode', m === 'clinician');
+  document.getElementById('btn-patient').classList.toggle('active', m === 'patient');
+  document.getElementById('btn-clinician').classList.toggle('active', m === 'clinician');
+  renderAll();
+}
+function setTab(i) {
+  activeTab = i;
+  document.querySelectorAll('.tab-btn').forEach((b,idx) => b.classList.toggle('active', idx === i));
+  document.querySelectorAll('.tab-panel').forEach((p,idx) => p.classList.toggle('active', idx === i));
+}
+function toggleCard(el) {
+  el.classList.toggle('open');
+}
+
+function renderAll() {
+  const t = T[lang];
+  document.getElementById('h-label').textContent = t.headerLabel;
+  document.getElementById('h-title').textContent = t.headerTitle;
+  document.getElementById('h-sub').textContent = t.headerSub;
+  document.getElementById('lbl-patient').textContent = t.patient;
+  document.getElementById('lbl-clinician').textContent = t.clinician;
+  document.getElementById('footer-collab').textContent = t.footerCollab;
+  document.getElementById('footer-disc').innerHTML = t.footerDisc;
+
+  // Tabs
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = t.tabs.map((name, i) =>
+    `<button class="tab-btn ${i === activeTab ? 'active' : ''}" onclick="setTab(${i})">
+      <span class="tab-icon">${t.tabIcons[i]}</span>${name}</button>`
+  ).join('');
+
+  renderNutrients(t);
+  renderLabs(t);
+  renderWarnings(t);
+  renderMeds(t);
+  renderTips(t);
+}
+
+function renderNutrients(t) {
+  const data = nutrients[lang];
+  const intro = mode === 'patient' ? t.introNutrientP : t.introNutrientC;
+  let html = `<p class="intro-text">${intro}</p>`;
+  data.forEach((n, i) => {
+    const desc = mode === 'patient' ? n.patient : n.clinician;
+    html += `<div class="card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <span class="card-icon">${n.icon}</span>
+          <div><div class="card-title">${n.name}</div>
+          <div class="card-subtitle">${t.labTestLabel}: ${n.labTest}</div></div>
+        </div>
+        <span class="badge-warn" style="background:#fef9c3;color:#92400e;border-radius:8px;padding:4px 10px;font-size:11px;font-family:sans-serif;font-weight:600;white-space:nowrap;flex-shrink:0">
+          ${t.urgentLabel}: ${n.urgent}</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">${desc}</p>
+        <div class="food-section-label">${t.foodsLabel}</div>
+        <div class="food-tags">${n.foods.map(f => `<span class="food-tag">${f}</span>`).join('')}</div>
+        <div class="supplement-box" style="background:#f0fdf4;border:1px solid #86efac">
+          <div class="supplement-label" style="color:#166534">${mode==='patient' ? t.suppPatLabel : t.suppClinLabel}</div>
+          <div class="supplement-text">${n.supp}</div>
+        </div>
+        <div class="supplement-box" style="background:#f0f9ff;border:1px solid #bae6fd">
+          <div class="supplement-label" style="color:#0369a1">${t.normalRange}</div>
+          <div class="supplement-text">${n.normal}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('tab-nutrients').innerHTML = html;
+}
+
+function renderLabs(t) {
+  const data = labs[lang];
+  const intro = mode === 'patient' ? t.introLabsP : t.introLabsC;
+  let html = `<p class="intro-text">${intro}</p>
+    <div class="info-box blue" style="margin-bottom:12px"><div class="info-box-title">📋 ${lang==='vi' ? 'GHI CHÚ' : 'NOTE'}</div>${t.labNote}</div>
+    <div class="lab-table">`;
+  data.forEach(row => {
+    html += `<div class="lab-row" style="background:${row.bg}">
+      <div>
+        <div class="lab-name">${row.name}</div>
+        <div class="lab-reason">${row.reason}</div>
+        ${mode === 'clinician' ? `<div class="lab-critical">⚠️ ${t.criticalWord}: ${row.critical}</div>` : ''}
+      </div>
+      <div class="lab-normal-box">
+        <div class="lab-normal-label">${t.normalWord}</div>
+        <div class="lab-normal-value">${row.normal}</div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  if (mode === 'clinician') {
+    html += `<div class="info-box green" style="margin-top:14px">
+      <div class="info-box-title">${t.ctcaeTitle}</div>
+      ${t.ctcaeText}
+    </div>`;
+  }
+  document.getElementById('tab-labs').innerHTML = html;
+}
+
+function renderWarnings(t) {
+  const data = warnings[lang];
+  const intro = mode === 'patient' ? t.introWarnP : t.introWarnC;
+  let html = `<p class="intro-text">${intro}</p>`;
+  data.forEach(w => {
+    html += `<div class="warning-section" style="border-color:${w.border};background:${w.bg}">
+      <div class="warning-header" style="background:${w.color}">
+        <span class="warning-level">${w.level}</span>
+        <span class="warning-action">${w.action}</span>
+      </div>
+      <div class="warning-body">
+        ${w.items.map(item => `<div class="warning-item"><span class="warning-dot">•</span><span>${item}</span></div>`).join('')}
+      </div>
+    </div>`;
+  });
+  // Emergency contacts
+  html += `<div class="dark-box">
+    <div class="dark-box-title">${t.numbersTitle}</div>
+    <div class="dark-box-text">${t.numbersText}</div>
+  </div>`;
+  if (mode === 'clinician') {
+    html += `<div class="checklist" style="margin-top:14px">
+      <div class="checklist-title">${t.checklistTitle}</div>
+      ${t.checklistItems.map(item => `<div class="checklist-item"><span>☐</span><span>${item}</span></div>`).join('')}
+    </div>`;
+  }
+  document.getElementById('tab-warnings').innerHTML = html;
+}
+
+function renderMeds(t) {
+  const data = meds[lang];
+  let html = `<div class="info-box red" style="margin-bottom:14px">
+    <div class="info-box-title">${t.introMedAlert}</div>
+    ${t.introMedText}
+  </div>`;
+  data.forEach((med, i) => {
+    const brands = med.brands ? ` <span style="font-size:11px;color:#64748b;font-family:sans-serif">(${med.brands})</span>` : '';
+    html += `<div class="card med-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <span class="card-icon">${med.icon}</span>
+          <div>
+            <div class="card-title">${med.drug}${brands}</div>
+            <div class="card-subtitle">${med.cat}</div>
+          </div>
+        </div>
+        <span class="badge-warn">${med.items.length} ⚠️</span>
+      </div>
+      <div class="med-used-for">
+        <span style="font-size:11px;font-weight:700;color:#475569;font-family:sans-serif;text-transform:uppercase;letter-spacing:1px">${t.usedFor}</span>
+        <div class="med-used-label">${med.usedFor}</div>
+      </div>
+      <div class="card-body">
+        <div class="contraindications-label">${t.doNotUse}</div>
+        ${med.items.map(item => `
+          <div class="contra-item">
+            <div class="contra-condition">⛔ ${item.c}</div>
+            <div class="contra-reason">${item.r}</div>
+            <div class="contra-patient-tip patient-section">💡 ${item.tip}</div>
+          </div>`).join('')}
+        <div class="safe-to-box"><strong>${t.safeToLabel}</strong> ${med.safeTo}</div>
+        <div class="clinical-notes-box clinician-section">
+          <div class="clinical-notes-label">${t.clinNotesLabel}</div>
+          <div class="clinical-notes-text">${med.clinNote}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  html += `<div class="info-box yellow" style="margin-top:4px">
+    <div class="info-box-title">${t.goldenTitle}</div>${t.goldenText}</div>`;
+  document.getElementById('tab-meds').innerHTML = html;
+}
+
+function renderTips(t) {
+  const data = tips[lang];
+  const intro = mode === 'patient' ? t.introTipsP : t.introTipsC;
+  let html = `<p class="intro-text">${intro}</p>
+    <div class="tips-grid">
+      ${data.map(tip => `<div class="tip-card">
+        <div class="tip-icon">${tip.icon}</div>
+        <div class="tip-title">${tip.title}</div>
+        <div class="tip-text">${tip.text}</div>
+      </div>`).join('')}
+    </div>`;
+  // Tracker
+  html += `<div class="tracker-card">
+    <div class="tracker-title">${t.trackerTitle}</div>
+    ${t.trackerFields.map((f,i) => `<div class="tracker-field">
+      <label class="tracker-label">${f}</label>
+      <input class="tracker-input" type="text" placeholder="${t.trackerPlaceholders[i]}">
+    </div>`).join('')}
+    <p class="tracker-note">📸 ${t.trackerNote}</p>
+  </div>`;
+  if (mode === 'clinician') {
+    html += `<div class="checklist">
+      <div class="checklist-title">${t.checklistTitle}</div>
+      ${t.checklistItems.map(item => `<div class="checklist-item"><span>☐</span><span>${item}</span></div>`).join('')}
+    </div>`;
+  }
+  document.getElementById('tab-tips').innerHTML = html;
+}
+
+// INIT
+renderAll();
+</script>
+</body>
+</html>
